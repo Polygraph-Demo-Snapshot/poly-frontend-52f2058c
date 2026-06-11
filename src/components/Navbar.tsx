@@ -1,7 +1,24 @@
+import { useEffect, useState } from 'react';
 import { ShoppingCart, Search, User, Menu, Heart } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { getTitle } from '../lib/data-access-title';
+
+const FALLBACK_TITLE = 'PolyShopping';
 
 const Navbar = () => {
+  const [title, setTitle] = useState(FALLBACK_TITLE);
+
+  useEffect(() => {
+    getTitle()
+      .then((fetchedTitle) => {
+        setTitle(fetchedTitle);
+        document.title = fetchedTitle;
+      })
+      .catch(() => {
+        // Keep the fallback title if the backend is unavailable.
+      });
+  }, []);
+
   return (
     <header className="bg-white shadow-sm">
       <div className="container mx-auto px-4">
@@ -12,7 +29,7 @@ const Navbar = () => {
               className="text-2xl font-bold text-indigo-600 mr-8"
               data-testid="navbar-title"
             >
-              PolyShopping
+              {title}
             </Link>
             <nav className="hidden md:flex space-x-6">
               <Link
